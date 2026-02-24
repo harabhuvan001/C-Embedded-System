@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure Embedded (Debug)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/configure.ps1",
+        "-Preset",
+        "embedded-debug"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Embedded (Debug)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/build.ps1",
+        "-Preset",
+        "embedded-debug"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Flash Embedded (OpenOCD)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/flash.ps1",
+        "-Preset",
+        "embedded-debug"
+      ],
+      "dependsOn": "Build Embedded (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "OpenOCD Server",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/debug-openocd.ps1"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "openocd",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Listening on port 3333 for gdb connections"
+        }
+      }
+    },
+    {
+      "label": "Kill OpenOCD",
+      "type": "shell",
+      "command": "powershell -Command \"Get-Process openocd -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+      "problemMatcher": []
+    }
+  ]
+}

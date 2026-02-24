@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Firmware (LLDB + OpenOCD)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/embedded-debug/firmware.elf",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "OpenOCD Server",
+      "postDebugTask": "Kill OpenOCD",
+      "initCommands": [
+        "gdb-remote 3333"
+      ]
+    }
+  ]
+}
