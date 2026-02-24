@@ -2,13 +2,37 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Debug Firmware (LLDB + QEMU)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/emulator-debug/firmware.elf",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "QEMU GDB Server",
+      "postDebugTask": "Kill Debug Servers",
+      "initCommands": [
+        "gdb-remote 3333"
+      ]
+    },
+    {
+      "name": "Debug Firmware (LLDB + pyOCD)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/embedded-debug/firmware.elf",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "pyOCD GDB Server",
+      "postDebugTask": "Kill Debug Servers",
+      "initCommands": [
+        "gdb-remote 3333"
+      ]
+    },
+    {
       "name": "Debug Firmware (LLDB + OpenOCD)",
       "type": "lldb",
       "request": "launch",
       "program": "${workspaceFolder}/build/embedded-debug/firmware.elf",
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "OpenOCD Server",
-      "postDebugTask": "Kill OpenOCD",
+      "postDebugTask": "Kill Debug Servers",
       "initCommands": [
         "gdb-remote 3333"
       ]

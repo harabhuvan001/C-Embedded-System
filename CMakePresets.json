@@ -14,7 +14,7 @@
       "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
       "cacheVariables": {
         "TARGET_PLATFORM": "embedded",
-        "BOARD": "generic-arm",
+        "BOARD": "stm32f407g-discovery",
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
@@ -27,7 +27,33 @@
       "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
       "cacheVariables": {
         "TARGET_PLATFORM": "embedded",
-        "BOARD": "generic-arm",
+        "BOARD": "stm32f407g-discovery",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "emulator-debug",
+      "displayName": "Emulator Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/emulator-debug",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "TARGET_PLATFORM": "embedded",
+        "BOARD": "qemu-stm32vldiscovery",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "emulator-release",
+      "displayName": "Emulator Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/emulator-release",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "TARGET_PLATFORM": "embedded",
+        "BOARD": "qemu-stm32vldiscovery",
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
@@ -44,6 +70,20 @@
     {
       "name": "build-embedded-release",
       "configurePreset": "embedded-release",
+      "targets": [
+        "firmware.elf"
+      ]
+    },
+    {
+      "name": "build-emulator-debug",
+      "configurePreset": "emulator-debug",
+      "targets": [
+        "firmware.elf"
+      ]
+    },
+    {
+      "name": "build-emulator-release",
+      "configurePreset": "emulator-release",
       "targets": [
         "firmware.elf"
       ]

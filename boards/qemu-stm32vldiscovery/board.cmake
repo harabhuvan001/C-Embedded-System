@@ -1,0 +1,7 @@
+set(BOARD_CHIP "stm32f100rb")
+set(BOARD_CPU "cortex-m3")
+set(BOARD_FLOAT_ABI "soft")
+set(BOARD_FPU "")
+set(BOARD_OPENOCD_INTERFACE "interface/stlink.cfg")
+set(BOARD_OPENOCD_TARGET "target/stm32f1x.cfg")
+set(BOARD_PYOCD_TARGET "stm32f100rb")

@@ -1,0 +1,12 @@
+{
+  "name": "qemu-stm32vldiscovery",
+  "chip": "stm32f100rb",
+  "cpu": "cortex-m3",
+  "float_abi": "soft",
+  "fpu": "",
+  "openocd_interface": "interface/stlink.cfg",
+  "openocd_target": "target/stm32f1x.cfg",
+  "pyocd_target": "stm32f100rb",
+  "qemu_machine": "stm32vldiscovery",
+  "qemu_cpu": "cortex-m3"
+}

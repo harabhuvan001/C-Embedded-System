@@ -60,3 +60,40 @@ function Resolve-CMakePath {
   )
   return Resolve-ToolPath -ToolName "cmake" -CandidatePaths $candidates
 }
+
+function Resolve-QemuArmPath {
+  $candidates = @(
+    "C:\Program Files\qemu\qemu-system-arm.exe"
+  )
+  return Resolve-ToolPath -ToolName "qemu-system-arm" -CandidatePaths $candidates
+}
+
+function Resolve-PyOcdPath {
+  $candidates = @(
+    (Join-Path $env:APPDATA "Python\Python312\Scripts\pyocd.exe"),
+    (Join-Path $env:USERPROFILE "AppData\Roaming\Python\Python312\Scripts\pyocd.exe")
+  )
+  return Resolve-ToolPath -ToolName "pyocd" -CandidatePaths $candidates
+}
+
+function Get-BoardConfig {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$Board
+  )
+
+  $repoRoot = Get-RepoRoot
+  $configPath = Join-Path $repoRoot "boards/$Board/board.json"
+  if (-not (Test-Path $configPath)) {
+    throw "Board config not found: $configPath"
+  }
+
+  return Get-Content $configPath -Raw | ConvertFrom-Json
+}
+
+function Resolve-ArmSizePath {
+  $candidates = @(
+    "C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin\arm-none-eabi-size.exe"
+  )
+  return Resolve-ToolPath -ToolName "arm-none-eabi-size" -CandidatePaths $candidates
+}

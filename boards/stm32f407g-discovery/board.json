@@ -1,0 +1,10 @@
+{
+  "name": "stm32f407g-discovery",
+  "chip": "stm32f407vg",
+  "cpu": "cortex-m4",
+  "float_abi": "soft",
+  "fpu": "",
+  "openocd_interface": "interface/stlink.cfg",
+  "openocd_target": "target/stm32f4x.cfg",
+  "pyocd_target": "stm32f407vg"
+}

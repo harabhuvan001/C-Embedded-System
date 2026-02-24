@@ -1,5 +1,5 @@
 param(
-  [string]$Board = "generic-arm"
+  [string]$Board = "stm32f407g-discovery"
 )
 
 . (Join-Path $PSScriptRoot "common.ps1")
@@ -13,3 +13,6 @@ if (-not (Test-Path $openocdConfig)) {
 }
 
 & $openocd -f $openocdConfig -c "gdb_port 3333"
+if ($LASTEXITCODE -ne 0) {
+  throw "OpenOCD gdb server failed with exit code $LASTEXITCODE"
+}

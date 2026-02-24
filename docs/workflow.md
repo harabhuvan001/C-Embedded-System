@@ -12,15 +12,32 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure.ps1 -Preset embedde
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Preset embedded-debug
 ```
 
-## 3. Flash
+## 3. Hardwareless Emulator Validation
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Preset embedded-debug
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Preset emulator-debug -Board qemu-stm32vldiscovery
+powershell -ExecutionPolicy Bypass -File .\scripts\run-emulator.ps1 -Preset emulator-debug -Board qemu-stm32vldiscovery -DurationSeconds 3
 ```
 
-## 4. Debug
+## 4. Hardware Flash (when board is connected)
 
-In Windsurf, run `Debug Firmware (LLDB + OpenOCD)` from `launch.json`.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\probe-check.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Preset embedded-debug -Backend pyocd
+```
+
+## 5. Debug
+
+In Windsurf, run either:
+
+- `Debug Firmware (LLDB + QEMU)` for hardwareless debugging.
+- `Debug Firmware (LLDB + pyOCD)` for real hardware debugging.
+
+## 6. CI-style Check
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\ci-check.ps1
+```
 
 ## Notes
 

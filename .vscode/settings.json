@@ -10,6 +10,6 @@
   ],
   "C_Cpp.intelliSenseEngine": "disabled",
   "terminal.integrated.env.windows": {
-    "PATH": "C:\\Program Files\\CMake\\bin;C:\\Program Files\\LLVM\\bin;C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\14.2 rel1\\bin;${env:LOCALAPPDATA}\\Microsoft\\WinGet\\Packages\\Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe;${env:PATH}"
+    "PATH": "C:\\Program Files\\CMake\\bin;C:\\Program Files\\LLVM\\bin;C:\\Program Files (x86)\\Arm GNU Toolchain arm-none-eabi\\14.2 rel1\\bin;C:\\Program Files\\qemu;${env:LOCALAPPDATA}\\Microsoft\\WinGet\\Packages\\Ninja-build.Ninja_Microsoft.Winget.Source_8wekyb3d8bbwe;${env:APPDATA}\\Python\\Python312\\Scripts;${env:PATH}"
   }
 }

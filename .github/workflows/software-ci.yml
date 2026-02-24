@@ -1,0 +1,30 @@
+name: software-ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  software-checks:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install CMake
+        run: winget install --id Kitware.CMake -e --accept-source-agreements --accept-package-agreements --silent
+
+      - name: Install Ninja
+        run: winget install --id Ninja-build.Ninja -e --accept-source-agreements --accept-package-agreements --silent
+
+      - name: Install Arm GCC
+        run: winget install --id Arm.GnuArmEmbeddedToolchain -e --accept-source-agreements --accept-package-agreements --silent
+
+      - name: Install QEMU
+        run: winget install --id SoftwareFreedomConservancy.QEMU -e --accept-source-agreements --accept-package-agreements --silent
+
+      - name: Run software CI checks
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\ci-check.ps1

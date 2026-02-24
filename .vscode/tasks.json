@@ -11,7 +11,9 @@
         "-File",
         "${workspaceFolder}/scripts/configure.ps1",
         "-Preset",
-        "embedded-debug"
+        "embedded-debug",
+        "-Board",
+        "stm32f407g-discovery"
       ],
       "problemMatcher": []
     },
@@ -25,13 +27,109 @@
         "-File",
         "${workspaceFolder}/scripts/build.ps1",
         "-Preset",
-        "embedded-debug"
+        "embedded-debug",
+        "-Board",
+        "stm32f407g-discovery"
       ],
       "group": {
         "kind": "build",
         "isDefault": true
       },
       "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Configure Emulator (Debug)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/configure.ps1",
+        "-Preset",
+        "emulator-debug",
+        "-Board",
+        "qemu-stm32vldiscovery"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Emulator (Debug)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/build.ps1",
+        "-Preset",
+        "emulator-debug",
+        "-Board",
+        "qemu-stm32vldiscovery"
+      ],
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Emulator Smoke Test",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/run-emulator.ps1",
+        "-Preset",
+        "emulator-debug",
+        "-Board",
+        "qemu-stm32vldiscovery",
+        "-DurationSeconds",
+        "3"
+      ],
+      "dependsOn": "Build Emulator (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "CI Checks",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/ci-check.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Probe",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/probe-check.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Embedded (pyOCD)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/flash.ps1",
+        "-Preset",
+        "embedded-debug",
+        "-Board",
+        "stm32f407g-discovery",
+        "-Backend",
+        "pyocd"
+      ],
+      "dependsOn": "Build Embedded (Debug)",
+      "problemMatcher": []
     },
     {
       "label": "Flash Embedded (OpenOCD)",
@@ -43,10 +141,68 @@
         "-File",
         "${workspaceFolder}/scripts/flash.ps1",
         "-Preset",
-        "embedded-debug"
+        "embedded-debug",
+        "-Board",
+        "stm32f407g-discovery",
+        "-Backend",
+        "openocd"
       ],
       "dependsOn": "Build Embedded (Debug)",
       "problemMatcher": []
+    },
+    {
+      "label": "QEMU GDB Server",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/debug-qemu.ps1",
+        "-Preset",
+        "emulator-debug",
+        "-Board",
+        "qemu-stm32vldiscovery",
+        "-Port",
+        "3333"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "qemu",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "QEMU GDB server listening on port 3333"
+        }
+      }
+    },
+    {
+      "label": "pyOCD GDB Server",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/debug-pyocd.ps1"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "pyocd",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "GDB server started on port"
+        }
+      }
     },
     {
       "label": "OpenOCD Server",
@@ -73,9 +229,9 @@
       }
     },
     {
-      "label": "Kill OpenOCD",
+      "label": "Kill Debug Servers",
       "type": "shell",
-      "command": "powershell -Command \"Get-Process openocd -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+      "command": "powershell -Command \"Get-Process pyocd*,openocd,qemu-system-arm -ErrorAction SilentlyContinue | Stop-Process -Force\"",
       "problemMatcher": []
     }
   ]

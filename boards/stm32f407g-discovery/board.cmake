@@ -1,0 +1,7 @@
+set(BOARD_CHIP "stm32f407vg")
+set(BOARD_CPU "cortex-m4")
+set(BOARD_FLOAT_ABI "soft")
+set(BOARD_FPU "")
+set(BOARD_OPENOCD_INTERFACE "interface/stlink.cfg")
+set(BOARD_OPENOCD_TARGET "target/stm32f4x.cfg")
+set(BOARD_PYOCD_TARGET "stm32f407vg")
