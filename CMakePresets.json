@@ -1,0 +1,52 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "embedded-debug",
+      "displayName": "Embedded Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/embedded-debug",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "TARGET_PLATFORM": "embedded",
+        "BOARD": "generic-arm",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "embedded-release",
+      "displayName": "Embedded Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/embedded-release",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "TARGET_PLATFORM": "embedded",
+        "BOARD": "generic-arm",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-embedded-debug",
+      "configurePreset": "embedded-debug",
+      "targets": [
+        "firmware.elf"
+      ]
+    },
+    {
+      "name": "build-embedded-release",
+      "configurePreset": "embedded-release",
+      "targets": [
+        "firmware.elf"
+      ]
+    }
+  ]
+}
